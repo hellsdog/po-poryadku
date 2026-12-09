@@ -16,7 +16,12 @@ const $ = id => document.getElementById(id);
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let manualTheme = false;
 try { manualTheme = ['dark', 'light'].includes(localStorage.getItem('poryadok.theme')); } catch {}
-let { tasks, error: loadError } = readTasks(localStorage);
+// Access localStorage inside the store's try/catch: some privacy modes block the getter itself.
+const storage = {
+  getItem: key => localStorage.getItem(key),
+  setItem: (key, value) => localStorage.setItem(key, value),
+};
+let { tasks, error: loadError } = readTasks(storage);
 let filter = 'all';
 let deleted = null;
 let toastTimer;
@@ -42,7 +47,7 @@ systemTheme.addEventListener('change', e => {
 });
 
 function save() {
-  const ok = writeTasks(localStorage, tasks);
+  const ok = writeTasks(storage, tasks);
   $('storage-status').textContent = ok ? 'Задачи сохраняются в этом браузере' : 'Не удалось сохранить. Не закрывайте страницу.';
   return ok;
 }
@@ -200,7 +205,7 @@ function render() {
 }
 window.addEventListener('storage', e => {
   if (e.key === 'poryadok.tasks' || e.key === null) {
-    const state = readTasks(localStorage);
+    const state = readTasks(storage);
     if (state.error) { $('storage-status').textContent = state.error; return; }
     tasks = state.tasks;
     // Event handlers close over their task object; recreate rows for external changes.
