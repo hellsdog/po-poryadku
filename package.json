@@ -1,0 +1,11 @@
+{
+  "name": "po-poryadku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Аккуратный список задач с двумя темами и морфингом иконок",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/store.test.mjs"
+  }
+}
