@@ -233,21 +233,6 @@ h1 span {
   margin:0
 }
 
-.intro-mark {
-  width:90px;
-  height:90px;
-  transform:rotate(-12deg);
-  color:var(--accent);
-  opacity:.28;
-  flex-shrink:0
-}
-
-.intro-mark svg {
-  width:100%;
-  height:100%;
-  stroke-width:2
-}
-
 .workspace {
   background:var(--surface);
   border:1px solid var(--border);
@@ -810,10 +795,6 @@ button:active {
     font-size:10px;
     letter-spacing:1.5px
   }
-  .intro-mark {
-    width:65px;
-    height:65px
-  }
   .subtitle {
     font-size:14px;
     max-width:270px
@@ -876,9 +857,6 @@ button:active {
 @media(max-width:390px) {
   .shell {
     padding:0 14px
-  }
-  .intro-mark {
-    display:none
   }
   .brand {
     font-size:20px
